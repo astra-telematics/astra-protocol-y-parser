@@ -536,14 +536,8 @@ export class ProtocolYReport
         // OBD DTC CODES
         if ((moduleMask & ProtocolYObdDtcCodes.mask) === ProtocolYObdDtcCodes.mask)
         {
-            const moduleReader = readModuleReader(reader, 1, 'obdDtcCodes');
-            report.obdDtcCodes = new ProtocolYObdDtcCodes(
-                moduleReader.ReadBytes(5).toString('ascii'),
-                moduleReader.ReadBytes(5).toString('ascii'),
-                moduleReader.ReadBytes(5).toString('ascii'),
-                moduleReader.ReadBytes(5).toString('ascii'),
-                moduleReader.ReadBytes(5).toString('ascii')
-            )
+            const { moduleReader, bodyLength } = readModule(reader, 1, 'obdDtcCodes');
+            report.obdDtcCodes = ProtocolYObdDtcCodes.fromModule(moduleReader, bodyLength);
         }
 
         // FMS JOURNEY-STOP DATA
