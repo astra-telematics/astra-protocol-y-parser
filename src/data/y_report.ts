@@ -268,6 +268,7 @@ export class ProtocolYReport
         report.status.gpsJammerDetected = (report.statusFlags! & 0x100) !== 0;
         report.status.luggageCompartmentUnlocked = (report.statusFlags! & 0x200) === 0;
         report.status.backupBatteryCharging = (report.statusFlags! & 0x400) !== 0;
+        report.status.despatchMode = (report.statusFlags! & 0x800) !== 0;
 
         // Skip unknown modules: frame every module by its length field, then decode the known ones from a reader
         // holding only their bytes
